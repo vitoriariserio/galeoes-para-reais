@@ -16,24 +16,29 @@ st.set_page_config(
 url = "https://economia.awesomeapi.com.br/json/last/GBP-BRL"
 
 
-@st.cache_data(ttl=300)
+def obter_chave():
+    try:
+        return st.secrets["AWESOMEAPI_KEY"]
+    except Exception:
+        return None  # sem chave (ex.: rodando local sem secrets.toml)
+
+
+@st.cache_data(ttl=300, show_spinner=False)
 def buscar_cotacao():
-    r = requests.get(url, timeout=10)
+    headers = {}
+    chave = obter_chave()
+    if chave:
+        headers["x-api-key"] = chave
+    r = requests.get(url, headers=headers, timeout=10)
     r.raise_for_status()
     return float(r.json()["GBPBRL"]["bid"])
 
 
 try:
     valor = buscar_cotacao()
-
-except requests.exceptions.RequestException:
-    st.error("Não foi possível conectar à API.")
+except requests.exceptions.RequestException as e:
+    st.error(f"Não foi possível conectar à API: {type(e).__name__}: {e}")
     st.stop()
-
-except (KeyError, ValueError, TypeError):
-    st.error("Não foi possível interpretar os dados da API.")
-    st.stop()
-
 
 class Dinheiro:
     def __init__(self):
