@@ -2,6 +2,10 @@ import requests
 import streamlit as st
 import pandas as pd
 import base64
+from pathlib import Path
+
+ASSETS = Path(__file__).parent / "assets"
+
 
 st.set_page_config(
     page_title="Conversor de Galeão",
@@ -12,18 +16,20 @@ st.set_page_config(
 url = "https://economia.awesomeapi.com.br/json/last/GBP-BRL"
 
 try:
-    resposta = requests.get(url)
+    resposta = requests.get(url, timeout=10)
+    resposta.raise_for_status()
+
     dados = resposta.json()
     cotacao = dados["GBPBRL"]
     valor = float(cotacao["bid"])
 
 except requests.exceptions.RequestException:
     st.error("Não foi possível conectar à API.")
+    st.stop()
 
 except (KeyError, ValueError, TypeError):
     st.error("Não foi possível interpretar os dados da API.")
-
-
+    st.stop()
 
 
 class Dinheiro:
@@ -128,6 +134,8 @@ import streamlit as st
 from PIL import Image
 
 
+
+
 def carregar_imagem(caminho):
     
     with Image.open(caminho) as original:
@@ -139,11 +147,13 @@ def carregar_imagem(caminho):
     return base64.b64encode(buffer.getvalue()).decode()
 
 
+
+
 @st.cache_data
 def gerar_css():
     imagens = "".join(
         f"<image id='{nome}' width='28' height='28' "
-        f"href='data:image/webp;base64,{carregar_imagem(f'assets/{nome}.webp')}'/>"
+        f"href='data:image/webp;base64,{carregar_imagem(ASSETS/f"{nome}.webp")}'/>"
         for nome in ("galeao", "sicle", "nuque")
     )
 
