@@ -261,7 +261,9 @@ with st.expander("Afinal, quanto vale um galeão?", expanded=False):
 
     E não para por aí. Alguns artigos foram publicados sobre o assunto, mas darei enfoque a um específico.
 
-    Um artigo publicado em 19 de julho de 2022, na revista acadêmica *Oxford Open Economics*, chamado *Potterian Economics*, trata não apenas do valor monetário do dinheiro bruxo, mas também da economia bruxa como um todo. Mas, como nosso foco está na conversão, vou me concentrar nele.
+    Publicado em 19 de julho de 2022, no periódico Oxford Open Economics, o artigo Potterian Economics, de Daniel Levy e Avichai Snir, não se limita a investigar o valor monetário das moedas bruxas: os autores analisam também aspectos mais amplos da economia do universo de Harry Potter.
+
+    Como nosso foco está na conversão monetária, vou me concentrar nessa parte do estudo.
 
     No artigo, além de citar fontes já anteriormente mencionadas aqui, os autores fazem uma comparação com itens trouxas equivalentes e chegam à seguinte conclusão:
 
