@@ -20,7 +20,7 @@ def obter_chave():
     try:
         return st.secrets["AWESOMEAPI_KEY"]
     except Exception:
-        return None  # sem chave (ex.: rodando local sem secrets.toml)
+        return None 
 
 
 @st.cache_data(ttl=300, show_spinner=False)
