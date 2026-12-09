@@ -1,0 +1,37 @@
+
+[theme]
+
+
+font = "serif"
+headingFont = "serif"
+codeFont = "monospace"
+
+
+[theme.dark]
+
+base = "dark"
+
+primaryColor = "#B69A5A"
+backgroundColor = "#17130F"
+secondaryBackgroundColor = "#292117"
+textColor = "#E8DDC5"
+
+borderColor = "#574832"
+linkColor = "#C9A96E"
+
+showWidgetBorder = true
+
+
+[theme.light]
+
+base = "light"
+
+primaryColor = "#80602F"
+backgroundColor = "#F2EBDD"
+secondaryBackgroundColor = "#E5D9C3"
+textColor = "#302719"
+
+borderColor = "#C5B797"
+linkColor = "#74552C"
+
+showWidgetBorder = true
