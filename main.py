@@ -15,13 +15,16 @@ st.set_page_config(
 )
 url = "https://economia.awesomeapi.com.br/json/last/GBP-BRL"
 
-try:
-    resposta = requests.get(url, timeout=10)
-    resposta.raise_for_status()
 
-    dados = resposta.json()
-    cotacao = dados["GBPBRL"]
-    valor = float(cotacao["bid"])
+@st.cache_data(ttl=300)
+def buscar_cotacao():
+    r = requests.get(url, timeout=10)
+    r.raise_for_status()
+    return float(r.json()["GBPBRL"]["bid"])
+
+
+try:
+    valor = buscar_cotacao()
 
 except requests.exceptions.RequestException:
     st.error("Não foi possível conectar à API.")
