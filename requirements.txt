@@ -1,4 +1,4 @@
-streamlit
-pandas
-requests
-Pillow
+streamlit==1.68.0
+pandas==3.1.2
+requests==2.34.2
+pillow==13.0.0
