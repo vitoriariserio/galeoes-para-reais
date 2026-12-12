@@ -80,7 +80,7 @@ moedas = Dinheiro()
 
 
 
-st.title("CONVERSOR DE GALEÕES PARA REAIS", text_alignment="center")
+st.title("Quanto Vale um Galeão?", text_alignment="center")
 
 st.divider()
 
